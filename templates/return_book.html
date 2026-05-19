@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Возврат книги</h2>
+
+<div class="card">
+
+    <p><b>Книга:</b> {{ book.title }}</p>
+    <p><b>Читатель:</b> {{ book.borrower }}</p>
+
+</div>
+
+<form method="post" class="book-form">
+
+    <input
+        type="text"
+        name="shelf_code"
+        placeholder="Новая полка (A1)"
+        required
+    >
+
+    <button type="submit" class="btn return">
+        Подтвердить возврат
+    </button>
+
+</form>
+
+{% endblock %}

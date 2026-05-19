@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека СПТ</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container">
+        <h1>Библиотечная система ГБПОУ КК СПТ</h1>
+
+        <a href="/books/add" class="btn">
+            Добавить книгу
+        </a>
+    </div>
+</header>
+
+<main class="container">
+    {% block content %}
+    {% endblock %}
+</main>
+
+<script src="/static/js/app.js"></script>
+
+</body>
+</html>

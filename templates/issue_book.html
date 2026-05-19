@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Выдача книги</h2>
+
+<div class="card">
+
+    <p><b>Книга:</b> {{ book.title }}</p>
+    <p><b>Автор:</b> {{ book.author }}</p>
+
+</div>
+
+<form method="post" class="book-form">
+
+    <input type="text" name="borrower" placeholder="ФИО читателя" required>
+
+    <label>Дата выдачи</label>
+    <input type="date" name="issue_date" required>
+
+    <label>Дата возврата</label>
+    <input type="date" name="return_date" required>
+
+    <button type="submit" class="btn issue">
+        Выдать книгу
+    </button>
+
+</form>
+
+{% endblock %}

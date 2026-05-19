@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Редактирование книги</h2>
+
+<form method="post" class="book-form">
+
+    <input
+        type="text"
+        name="title"
+        value="{{ book.title }}"
+        required
+    >
+
+    <input
+        type="text"
+        name="author"
+        value="{{ book.author }}"
+        required
+    >
+
+    <input
+        type="text"
+        name="genre"
+        value="{{ book.genre }}"
+        required
+    >
+
+    <textarea
+        name="description"
+    >{{ book.description }}</textarea>
+
+    <input
+        type="number"
+        name="pages"
+        value="{{ book.pages }}"
+        required
+    >
+
+    <input
+        type="number"
+        name="year"
+        value="{{ book.year }}"
+        required
+    >
+
+    {% if book.status == "На полке" %}
+
+    <input
+        type="text"
+        name="shelf_code"
+        value="{{ book.shelf_code }}"
+        required
+    >
+
+    {% endif %}
+
+    <button type="submit" class="btn">
+        Сохранить изменения
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Добавление книги</h2>
+
+<form method="post" class="book-form">
+
+    <input type="text" name="title" placeholder="Название" required>
+
+    <input type="text" name="author" placeholder="Автор" required>
+
+    <input type="text" name="genre" placeholder="Жанр" required>
+
+    <textarea
+        name="description"
+        placeholder="Описание"
+    ></textarea>
+
+    <input type="number" name="pages" placeholder="Количество страниц" required>
+
+    <input type="number" name="year" placeholder="Год выпуска" required>
+
+    <input type="text" name="shelf_code" placeholder="Код полки (A1)">
+
+    <input type="text" name="borrower" placeholder="ФИО читателя">
+
+    <input type="date" name="issue_date">
+
+    <input type="date" name="return_date">
+
+    <button type="submit" class="btn">
+        Сохранить
+    </button>
+
+</form>
+
+{% endblock %}

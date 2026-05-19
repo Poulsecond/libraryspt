@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="search-box">
+    <form method="get">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Поиск по названию или автору"
+            value="{{ search }}"
+        >
+
+        <button type="submit" class="btn">
+            Поиск
+        </button>
+
+    </form>
+</div>
+
+<div class="table-wrapper">
+
+<table>
+
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Автор</th>
+            <th>Жанр</th>
+            <th>Статус</th>
+            <th>Полка</th>
+            <th>Читатель</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for book in books %}
+
+    <tr>
+
+        <td>{{ book.id }}</td>
+
+        <td>{{ book.title }}</td>
+
+        <td>{{ book.author }}</td>
+
+        <td>{{ book.genre }}</td>
+
+        <td>
+            {% if book.status == "На полке" %}
+                <span class="status available">
+                    На полке
+                </span>
+            {% else %}
+                <span class="status issued">
+                    Выдана
+                </span>
+            {% endif %}
+        </td>
+
+        <td>{{ book.shelf_code or "-" }}</td>
+
+        <td>{{ book.borrower or "-" }}</td>
+
+        <td class="actions">
+
+    <a href="/books/edit/{{ book.id }}" class="btn edit">
+        Редактировать
+    </a>
+
+    {% if book.status == "На полке" %}
+
+        <a href="/books/issue/{{ book.id }}" class="btn issue">
+            Выдать
+        </a>
+
+    {% else %}
+
+        <a href="/books/return/{{ book.id }}" class="btn return">
+            Возврат
+        </a>
+
+    {% endif %}
+
+    <a href="/books/delete/{{ book.id }}"
+       class="btn delete"
+       onclick="return confirmDelete()">
+        Удалить
+    </a>
+
+</td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+</div>
+
+{% endblock %}
